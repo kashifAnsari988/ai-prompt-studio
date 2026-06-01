@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt & Content Studio - Ultimate Free Prompts</title>
+    <!-- Tailwind CSS for modern and sleek UI -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                🚀 AI Prompt Studio
+            </h1>
+            <span class="text-xs bg-slate-800 text-cyan-400 px-2.5 py-1 rounded-full border border-slate-700 font-mono">
+                100% Free & Open Source
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-extrabold sm:text-4xl mb-3">
+                Copy. Paste. Generate.
+            </h2>
+            <p class="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
+                Get high-converting, professionally engineered AI prompts for YouTube scripts, Lofi music concepts, and SEO blogs instantly.
+            </p>
+        </div>
+
+        <!-- Interactive Form Section -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl mb-8">
+            <label class="block text-sm font-semibold text-slate-300 mb-2">1. Select Category</label>
+            <select id="categorySelect" onchange="updatePromptTemplate()" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-cyan-500 mb-5">
+                <option value="youtube">📹 Viral YouTube Script Outline</option>
+                <option value="lofi">🎵 Creative Lofi Track & Aesthetic Concept</option>
+                <option value="seo">✍️ High-Ranking SEO Blog Post</option>
+            </select>
+
+            <label class="block text-sm font-semibold text-slate-300 mb-2">2. Enter Your Topic / Keyword</label>
+            <input type="text" id="topicInput" oninput="generateFinalPrompt()" placeholder="e.g., Tech Automation, Midnight Rain, Passive Income Guide..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 mb-6">
+
+            <label class="block text-sm font-semibold text-slate-300 mb-2">3. Your Optimized AI Prompt</label>
+            <div class="relative">
+                <textarea id="promptOutput" readonly rows="6" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-4 text-slate-300 font-mono text-sm focus:outline-none resize-none"></textarea>
+                <button onclick="copyToClipboard()" class="absolute right-3 bottom-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-xs font-bold px-4 py-2 rounded-md shadow transition-all duration-200 active:scale-95">
+                    Copy Prompt
+                </button>
+            </div>
+            <!-- Notification Alert -->
+            <div id="copyAlert" class="hidden text-center text-emerald-400 text-xs font-semibold mt-2 transition-all">
+                ✓ Copied to clipboard! Ready to paste in ChatGPT/Gemini.
+            </div>
+        </div>
+
+        <!-- Ad / Monetization Slot Layout -->
+        <div class="border border-dashed border-slate-800 bg-slate-900/30 rounded-xl p-4 text-center">
+            <p class="text-xs text-slate-600 tracking-wider uppercase mb-1">Sponsored / Advertisement</p>
+            <div class="h-20 flex items-center justify-center text-slate-500 text-sm italic">
+                [Space for Google AdSense Banner or BuyMeACoffee Button]
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-6 text-center text-xs text-slate-500">
+        <p>© 2026 AI Prompt Studio. Built for creators, hosted globally on GitHub.</p>
+    </footer>
+
+    <!-- Script / Logic -->
+    <script>
+        const templates = {
+            youtube: "Act as an expert YouTube Scriptwriter. Write a highly engaging, viral-ready script outline on the topic: '[TOPIC]'. Include a killer 10-second hook, a well-paced body divided into 3 main points, and a strong Call to Action (CTA) at the end to maximize audience retention.",
+            lofi: "Act as an innovative music producer and visual director. Create a complete aesthetic and production concept for a Lofi Hip Hop track based on the mood/theme: '[TOPIC]'. Suggest the specific instrument layers (e.g., vinyl crackle, mellow rhodes), tempo (BPM), and describe a detailed loop animation concept for a YouTube video background.",
+            seo: "Act as an elite SEO Content Specialist. Generate a comprehensive, SEO-optimized blog post outline for the keyword/topic: '[TOPIC]'. Provide a catchy, click-worthy H1 title, structure the article using logical H2 and H3 subheadings based on high-search intent, and include a brief list of LSI keywords to sprinkle throughout."
+        };
+
+        function updatePromptTemplate() {
+            generateFinalPrompt();
+        }
+
+        function generateFinalPrompt() {
+            const category = document.getElementById('categorySelect').value;
+            const topic = document.getElementById('topicInput').value.trim() || "Your Topic";
+            let template = templates[category];
+            let finalPrompt = template.replace('[TOPIC]', topic);
+            document.getElementById('promptOutput').value = finalPrompt;
+        }
+
+        function copyToClipboard() {
+            const copyText = document.getElementById("promptOutput");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // For mobile devices
+            navigator.clipboard.writeText(copyText.value);
+
+            const alert = document.getElementById("copyAlert");
+            alert.classList.remove("hidden");
+            setTimeout(() => {
+                alert.classList.add("hidden");
+            }, 2500);
+        }
+
+        // Initialize with default values
+        window.onload = generateFinalPrompt;
+    </script>
+</body>
+</html>
